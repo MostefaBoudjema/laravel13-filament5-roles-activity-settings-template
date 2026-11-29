@@ -63,6 +63,7 @@ class SettingResource extends Resource
                     ])
                     ->default('text')
                     ->live()
+                    ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false)
                     ->required(),
                 TextInput::make('key')->label(__('Key'))
                     ->required()
@@ -183,6 +184,7 @@ class SettingResource extends Resource
             ])
             ->defaultPaginationPageOption(30)
             ->defaultSort('updated_at', 'desc')
+            ->recordUrl(fn (Setting $record): string => static::getUrl('edit', ['record' => $record]))
             ->actions([
                 EditAction::make(),
             ])
