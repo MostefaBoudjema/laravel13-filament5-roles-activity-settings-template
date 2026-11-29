@@ -48,7 +48,20 @@ class FilamentServiceProvider extends PanelProvider
             ->colors([
                 'primary' => Color::{config('filament.color')},
                 'secondary' => Color::Indigo,
-                'gray' => Color::Slate,
+                // 'gray' => Color::Slate,
+                'gray' => [
+                    50 => '252, 250, 242',   // Light theme main background
+                    100 => '247, 243, 228',  // Light theme secondary background/cards
+                    200 => '237, 230, 204',
+                    300 => '218, 208, 172',
+                    400 => '176, 164, 122',
+                    500 => '136, 125, 88',
+                    600 => '106, 97, 66',
+                    700 => '82, 75, 50',
+                    800 => '56, 51, 33',
+                    900 =>  '15, 23, 25' ,     // Dark theme secondary background/cards
+                    950 =>  '10, 16, 22'     // Dark theme main background
+                ],
      
             ])
             ->maxContentWidth(Width::Full)
