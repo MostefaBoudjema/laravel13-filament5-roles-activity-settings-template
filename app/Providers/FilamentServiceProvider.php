@@ -48,6 +48,10 @@ class FilamentServiceProvider extends PanelProvider
             ->colors([
                 'primary' => Color::{config('filament.color')},
                 'secondary' => Color::Indigo,
+                'danger' => Color::Rose,
+                'success' => Color::Emerald,
+                'warning' => Color::Orange,
+                'info' => Color::Sky,
                 // 'gray' => Color::Slate,
                 'gray' => [
                     50 => '252, 250, 242',   // Light theme main background
