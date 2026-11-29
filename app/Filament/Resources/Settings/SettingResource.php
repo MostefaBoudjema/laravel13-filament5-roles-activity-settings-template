@@ -26,9 +26,9 @@ class SettingResource extends Resource
 
     protected static ?int $navigationSort = 9;
     public static function getNavigationBadge(): ?string
-{
+    {
     return static::getModel()::count();
-}
+    }
     public static function getModelLabel(): string
     {
         return __('Setting');
@@ -53,6 +53,17 @@ class SettingResource extends Resource
         return $schema
             ->schema([
 
+                                    \Filament\Forms\Components\Select::make('type')
+                    ->label(__('Type'))
+                    ->options([
+                        'text' => __('Text'),
+                        'number' => __('Number'),
+                        'boolean' => __('Boolean'),
+                        'image' => __('Image'),
+                    ])
+                    ->default('text')
+                    ->live()
+                    ->required(),
                 TextInput::make('key')->label(__('Key'))
                     ->required()
                     ->disabled()
@@ -62,14 +73,7 @@ class SettingResource extends Resource
                 TextInput::make('value')
                     ->label(__('Value'))
                     ->hidden(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') === 'boolean' || $get('type') === 'image')
-                    ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false),
-                \Filament\Forms\Components\Select::make('value')
-                    ->label(__('Value'))
-                    ->options([
-                        '1' => 'TRUE',
-                        '0' => 'FALSE',
-                    ])
-                    ->hidden(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') !== 'boolean')
+                    ->dehydrated(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') !== 'boolean' && $get('type') !== 'image')
                     ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false),
                 \Filament\Forms\Components\FileUpload::make('value')
                     ->label(__('Value'))
@@ -90,21 +94,23 @@ class SettingResource extends Resource
                         'mimetypes' => __('The file must be an image (PNG, JPG, GIF, SVG, WebP, ICO).'),
                     ])
                     ->hidden(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') !== 'image')
+                    ->dehydrated(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') === 'image')
+                    ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false),
+                \Filament\Forms\Components\Toggle::make('value')
+                    ->label(__('Value'))
+                    ->afterStateHydrated(function (\Filament\Forms\Components\Toggle $component, ?Setting $record) {
+                        if ($record?->type === 'boolean') {
+                            $component->state(filter_var($record->value, FILTER_VALIDATE_BOOLEAN));
+                        }
+                    })
+                    ->dehydrateStateUsing(fn ($state): string => $state ? '1' : '0')
+                    ->hidden(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') !== 'boolean')->inline(false)
+                    ->dehydrated(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') === 'boolean')
                     ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false),
                 // \Filament\Forms\Components\Toggle::make('editable')
                 //     ->label(__('Editable'))
                 //     ->default(true),
-                \Filament\Forms\Components\Select::make('type')
-                    ->label(__('Type'))
-                    ->options([
-                        'text' => __('Text'),
-                        'number' => __('Number'),
-                        'boolean' => __('Boolean'),
-                        'image' => __('Image'),
-                    ])
-                    ->default('text')
-                    ->live()
-                    ->required(),
+
             ])
             ->columns(3); // Forces the three components to sit side-by-side in a 3-column grid row
     }
@@ -113,6 +119,7 @@ class SettingResource extends Resource
     {
         return $table
             ->columns([
+
                 TextColumn::make('key')->label(__('Key'))
                     ->formatStateUsing(fn (?string $state): ?string => $state ? __($state) : null)
                     ->searchable()
@@ -156,9 +163,9 @@ class SettingResource extends Resource
                         if ($record->type !== 'image' || ! $record->value) {
                             return null;
                         }
-                        // Generate a URL relative to the current request host,
-                        // avoiding APP_URL / localhost mis-configuration on VPS.
-                        return url(\Illuminate\Support\Facades\Storage::disk('public')->url($record->value));
+                        // Always build the URL from the current request host +
+                        // the /storage/ prefix, bypassing APP_URL entirely.
+                        return url('/storage/' . $record->value);
                     })
                     ->visible(fn ($record) => true) // always rendered; null state = blank cell
                     ->toggleable(isToggledHiddenByDefault: false),
