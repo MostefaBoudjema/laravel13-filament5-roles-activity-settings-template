@@ -9,7 +9,7 @@ use App\Policies\PermissionPolicy;
 use App\Policies\RolePolicy;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
-use Illuminate\Auth\Events\Logout;
+use Filament\Tables\Table;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
@@ -43,9 +43,9 @@ class AppServiceProvider extends ServiceProvider
         $router->aliasMiddleware('role_or_permission', RoleOrPermissionMiddleware::class);
 
         // Super-admin bypasses all permission checks
-        // Gate::before(function (User $user, string $ability) {
-        //     return $user->hasRole('super-admin') ? true : null;
-        // });
+        Gate::before(function (User $user, string $ability) {
+            return $user->hasRole('super-a') ? true : null;
+        });
 
         // Register policies for Spatie models (not auto-discovered)
         Gate::policy(Role::class, RolePolicy::class);
@@ -58,8 +58,9 @@ class AppServiceProvider extends ServiceProvider
                 ->renderHook(\Filament\View\PanelsRenderHook::USER_MENU_PROFILE_AFTER);
         });
 
-        \Filament\Tables\Table::configureUsing(function (\Filament\Tables\Table $table): void {
+        Table::configureUsing(function (Table $table): void {
             $table
+                ->defaultNumberLocale(fn (): ?string => str_starts_with(app()->getLocale(), 'ar') ? 'en' : null)
                 ->defaultDateDisplayFormat('d-m-Y')
                 ->defaultDateTimeDisplayFormat('d-m-Y H:i')
                 ->paginationPageOptions([10, 20, 30, 50, 100, 'all'])
