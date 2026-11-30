@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Settings;
 
+use App\Filament\Resources\BaseResource;
 use App\Filament\Resources\Settings\Pages;
 use App\Models\Setting;
 use Filament\Forms\Components\TextInput;
@@ -12,13 +13,14 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\TextInputColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Actions\EditAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Support\Icons\Heroicon;
 use BackedEnum;
 
-class SettingResource extends Resource
+class SettingResource extends BaseResource
 {
     protected static ?string $model = Setting::class;
 
@@ -48,73 +50,65 @@ class SettingResource extends Resource
     {
         return auth()->check() && auth()->user()->can('view_page_settings');
     }
-    public static function form(Schema $schema): Schema
-    {
-        return $schema
-            ->schema([
+ public static function form(Schema $schema): Schema
+{
+    return $schema
+        ->schema([
+            \Filament\Forms\Components\Select::make('type')
+                ->label(__('Type'))
+                ->options([
+                    'text' => __('Text'),
+                    'number' => __('Number'),
+                    'boolean' => __('Boolean'),
+                    'image' => __('Image'),
+                ])
+                ->default('text')
+                ->live()
+                ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false)
+                ->required(),
 
-                                    \Filament\Forms\Components\Select::make('type')
-                    ->label(__('Type'))
-                    ->options([
-                        'text' => __('Text'),
-                        'number' => __('Number'),
-                        'boolean' => __('Boolean'),
-                        'image' => __('Image'),
-                    ])
-                    ->default('text')
-                    ->live()
-                    ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false)
-                    ->required(),
-                TextInput::make('key')->label(__('Key'))
-                    ->required()
-                    ->disabled()
-                    ->formatStateUsing(fn (?string $state): ?string => $state ? __($state) : null)
-                    ->unique(ignoreRecord: true)
-                    ->maxLength(255),
-                TextInput::make('value')
-                    ->label(__('Value'))
-                    ->hidden(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') === 'boolean' || $get('type') === 'image')
-                    ->dehydrated(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') !== 'boolean' && $get('type') !== 'image')
-                    ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false),
-                \Filament\Forms\Components\FileUpload::make('value')
-                    ->label(__('Value'))
-                    ->disk('public')
-                    ->image()
-                    ->imagePreviewHeight('120')
-                    ->acceptedFileTypes([
-                        'image/png',
-                        'image/jpeg',
-                        'image/gif',
-                        'image/svg+xml',
-                        'image/webp',
-                        'image/x-icon',
-                        'image/vnd.microsoft.icon',
-                    ])
-                    ->directory('settings')
-                    ->validationMessages([
-                        'mimetypes' => __('The file must be an image (PNG, JPG, GIF, SVG, WebP, ICO).'),
-                    ])
-                    ->hidden(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') !== 'image')
-                    ->dehydrated(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') === 'image')
-                    ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false),
-                \Filament\Forms\Components\Toggle::make('value')
-                    ->label(__('Value'))
-                    ->afterStateHydrated(function (\Filament\Forms\Components\Toggle $component, ?Setting $record) {
-                        if ($record?->type === 'boolean') {
-                            $component->state(filter_var($record->value, FILTER_VALIDATE_BOOLEAN));
-                        }
-                    })
-                    ->dehydrateStateUsing(fn ($state): string => $state ? '1' : '0')
-                    ->hidden(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') !== 'boolean')->inline(false)
-                    ->dehydrated(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') === 'boolean')
-                    ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false),
-                // \Filament\Forms\Components\Toggle::make('editable')
-                //     ->label(__('Editable'))
-                //     ->default(true),
+            TextInput::make('key')
+                ->label(__('Key'))
+                ->required()
+                ->disabled()
+                ->formatStateUsing(fn (?string $state): ?string => $state ? __($state) : null)
+                ->unique(ignoreRecord: true)
+                ->maxLength(255),
 
-            ])
-            ->columns(3); // Forces the three components to sit side-by-side in a 3-column grid row
-    }
+            TextInput::make('value_text')
+                ->label(__('Value'))
+                ->hidden(fn (Get $get) => in_array($get('type'), ['boolean', 'image']))
+                ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false),
+
+            \Filament\Forms\Components\FileUpload::make('value_image')
+                ->label(__('Value'))
+                ->disk('public')
+                ->image()
+                ->imagePreviewHeight('120')
+                ->acceptedFileTypes([
+                    'image/png',
+                    'image/jpeg',
+                    'image/gif',
+                    'image/svg+xml',
+                    'image/webp',
+                    'image/x-icon',
+                    'image/vnd.microsoft.icon',
+                ])
+                ->directory('settings')
+                ->validationMessages([
+                    'mimetypes' => __('The file must be an image (PNG, JPG, GIF, SVG, WebP, ICO).'),
+                ])
+                ->hidden(fn (Get $get) => $get('type') !== 'image')
+                ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false),
+
+            \Filament\Forms\Components\Toggle::make('value_boolean')
+                ->label(__('Value'))
+                ->inline(false)
+                ->hidden(fn (Get $get) => $get('type') !== 'boolean')
+                ->disabled(fn (?Setting $record) => $record ? ! $record->editable : false),
+        ])
+        ->columns(3);
+}
 
     public static function table(Table $table): Table
     {
