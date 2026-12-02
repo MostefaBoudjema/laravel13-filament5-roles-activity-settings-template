@@ -24,14 +24,7 @@ class ActivityLogsTable
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'authentication' => 'info',
-                        'payments'       => 'success',
-                        'students'       => 'primary',
-                        'enrollments'    => 'warning',
-                        'guardians'      => 'gray',
-                        'discounts'      => 'danger',
-                        'expenses'       => 'warning',
-                        'installments'   => 'primary',
-                        'tuition-plans'  => 'success',
+                        'settings'       => 'success',
                         'users'          => 'danger',
                         'roles'          => 'gray',
                         'permissions'    => 'gray',
@@ -144,14 +137,7 @@ class ActivityLogsTable
                     ->label(__('Log name'))
                     ->options([
                         'authentication' => __('Authentication'),
-                        'payments'       => __('Payments'),
-                        'students'       => __('Students'),
-                        'enrollments'    => __('Enrollments'),
-                        'guardians'      => __('Guardians'),
-                        'discounts'      => __('Discounts'),
-                        'expenses'       => __('Expenses'),
-                        'installments'   => __('Installments'),
-                        'tuition-plans'  => __('Tuition Plans'),
+                        'settings'       => __('Settings'),
                         'users'          => __('Users'),
                         'roles'          => __('Roles'),
                         'permissions'    => __('Permissions'),
