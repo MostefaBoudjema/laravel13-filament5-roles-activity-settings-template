@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Users\Tables;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -14,6 +15,9 @@ class UsersTable
     {
         return $table
             ->columns([
+                ImageColumn::make('photo_url')
+                    ->label(__('Photo'))
+                    ->circular(),
                 TextColumn::make('name')->label(__('Name'))
                     ->searchable()
                     ->sortable(),

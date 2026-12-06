@@ -42,12 +42,17 @@ class User extends Authenticatable implements FilamentUser
     }
 
     public function getActivitylogOptions(): LogOptions
-{
-    return LogOptions::defaults()
-        ->logOnly(['name', 'email'])
-        ->logOnlyDirty()
-        ->dontSubmitEmptyLogs()
-        ->useLogName('users')
-        ->setDescriptionForEvent(fn(string $eventName) => "User '{$this->name}' was {$eventName}.");
-}
+    {
+        return LogOptions::defaults()
+            ->logOnly(['name', 'email'])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->useLogName('users')
+            ->setDescriptionForEvent(fn(string $eventName) => "User '{$this->name}' was {$eventName}.");
+    }
+
+    public function getPhotoUrlAttribute()
+    {
+        return 'https://www.gravatar.com/avatar/' . md5(strtolower($this->email)) . '.jpg?s=200&d=mm';
+    }
 }
