@@ -1,8 +1,10 @@
 <?php
 
-use App\Http\Controllers\InvoiceExcelController;
-use App\Http\Controllers\PaymentReceiptController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/welcome', function () {
+    return view('welcome');
+});
 
 Route::get('/', function () {
     return redirect('/admin');
@@ -18,11 +20,3 @@ Route::get('locale/{locale}', function (string $locale) {
     return redirect()->back();
 })->name('locale.switch');
 
-Route::middleware(['auth', 'role:super-admin|accountant'])->group(function () {
-    Route::get('payments/{payment}/receipt', [PaymentReceiptController::class, 'show'])
-        ->name('payments.receipt');
-    Route::get('payments/{payment}/details-receipt', [PaymentReceiptController::class, 'showDetails'])
-        ->name('payments.details-receipt');
-    Route::get('invoice/download', [InvoiceExcelController::class, 'download'])
-        ->name('invoice.download');
-});
