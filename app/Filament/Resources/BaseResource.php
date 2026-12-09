@@ -2,7 +2,10 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\GlobalSearch\AutoGlobalSearchProvider;
 use Filament\Resources\Resource;
+use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
 abstract class BaseResource extends Resource
@@ -14,5 +17,32 @@ abstract class BaseResource extends Resource
     public static function getNavigationBadge(): ?string
     {
         return static::getModel()::count();
+    }
+
+    /**
+     * @return array<string>
+     */
+    public static function getGloballySearchableAttributes(): array
+    {
+        $attributes = parent::getGloballySearchableAttributes();
+
+        if ($attributes !== []) {
+            return $attributes;
+        }
+
+        return AutoGlobalSearchProvider::resolveSearchableAttributes(static::getModel());
+    }
+
+    public static function getGlobalSearchResultTitle(Model $record): string | Htmlable
+    {
+        if (static::hasRecordTitle()) {
+            return parent::getGlobalSearchResultTitle($record);
+        }
+
+        return AutoGlobalSearchProvider::resolveRecordTitle(
+            $record,
+            static::getGloballySearchableAttributes(),
+            static::getModelLabel(),
+        );
     }
 }

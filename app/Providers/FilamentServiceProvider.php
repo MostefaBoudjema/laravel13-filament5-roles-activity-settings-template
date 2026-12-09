@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Filament\GlobalSearch\AutoGlobalSearchProvider;
 use App\Http\Middleware\EnsureFilamentUserHasRole;
 use App\Models\Setting;
 use Closure;
@@ -37,6 +38,7 @@ class FilamentServiceProvider extends PanelProvider
             ->databaseTransactions()
             ->profile(isSimple: false)
             ->databaseNotifications()
+            ->globalSearch(AutoGlobalSearchProvider::class)
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->globalSearchDebounce('750ms')
             ->font('Cairo')

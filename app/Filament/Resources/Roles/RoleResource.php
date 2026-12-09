@@ -18,6 +18,7 @@ class RoleResource extends BaseResource
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ShieldCheck;
     protected static ?string $model = Role::class;
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?int $navigationSort = 1;
 public static function getNavigationBadge(): ?string
 {

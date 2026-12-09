@@ -18,6 +18,7 @@ class PermissionResource extends BaseResource
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::LockClosed;
     protected static ?string $model = Permission::class;
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?int $navigationSort = 0;
 public static function getNavigationBadge(): ?string
 {

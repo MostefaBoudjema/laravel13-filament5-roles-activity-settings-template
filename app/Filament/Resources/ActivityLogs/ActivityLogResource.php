@@ -20,6 +20,11 @@ class ActivityLogResource extends BaseResource
     protected static ?string $model = Activity::class;
     protected static ?int $navigationSort = 5;
     protected static ?string $recordTitleAttribute = 'description';
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['description', 'log_name', 'event'];
+    }
 public static function getNavigationBadge(): ?string
 {
     return static::getModel()::count();

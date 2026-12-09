@@ -13,6 +13,7 @@ use BackedEnum;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class UserResource extends BaseResource
 {
@@ -20,6 +21,18 @@ class UserResource extends BaseResource
     protected static ?string $model = User::class;
     protected static ?string $recordTitleAttribute = 'name';
     protected static ?int $navigationSort = 2;
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['name', 'email'];
+    }
+
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        return [
+            __('Email') => $record->email,
+        ];
+    }
 public static function getNavigationBadge(): ?string
 {
     return static::getModel()::count();

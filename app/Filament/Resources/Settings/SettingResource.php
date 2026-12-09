@@ -24,9 +24,16 @@ class SettingResource extends BaseResource
 {
     protected static ?string $model = Setting::class;
 
+    protected static ?string $recordTitleAttribute = 'key';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Cog6Tooth;
 
     protected static ?int $navigationSort = 9;
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['key', 'value'];
+    }
     public static function getNavigationBadge(): ?string
     {
     return static::getModel()::count();
