@@ -2,18 +2,22 @@
 
 namespace App\Filament\Resources\Wilayas;
 
+use App\Filament\Resources\BaseResource;
+use App\Filament\Resources\Concerns\HasLocalizedNameGlobalSearch;
 use App\Filament\Resources\Wilayas\Pages\CreateWilaya;
 use App\Filament\Resources\Wilayas\Pages\EditWilaya;
 use App\Filament\Resources\Wilayas\Pages\ListWilayas;
 use App\Filament\Resources\Wilayas\Schemas\WilayaForm;
 use App\Filament\Resources\Wilayas\Tables\WilayasTable;
 use App\Models\Wilaya;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
-class WilayaResource extends Resource
+class WilayaResource extends BaseResource
 {
+    use HasLocalizedNameGlobalSearch;
+
     protected static ?string $model = Wilaya::class;
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-s-map';
@@ -22,9 +26,11 @@ class WilayaResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
-    public static function getNavigationBadge(): ?string
+    public static function getGlobalSearchResultDetails(Model $record): array
     {
-        return (string) static::getModel()::count();
+        return array_filter([
+            __('Code') => $record->code,
+        ]);
     }
 
     public static function form(Schema $schema): Schema

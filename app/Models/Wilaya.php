@@ -2,12 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasLocalizedName;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Wilaya extends Model
 {
+    use HasLocalizedName;
     protected $fillable = ['code', 'name'];
+
+    protected $casts = [
+        'name' => 'array',
+    ];
 
     public function dairas(): HasMany
     {

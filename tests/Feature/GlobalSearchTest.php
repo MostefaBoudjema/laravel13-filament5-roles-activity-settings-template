@@ -5,12 +5,18 @@ namespace Tests\Feature;
 use App\Filament\GlobalSearch\AutoGlobalSearchProvider;
 use App\Filament\Resources\ActivityLogs\ActivityLogResource;
 use App\Filament\Resources\BaseResource;
+use App\Filament\Resources\Communes\CommuneResource;
+use App\Filament\Resources\Dairas\DairaResource;
 use App\Filament\Resources\Permissions\PermissionResource;
 use App\Filament\Resources\Roles\RoleResource;
 use App\Filament\Resources\Settings\SettingResource;
 use App\Filament\Resources\Users\UserResource;
+use App\Filament\Resources\Wilayas\WilayaResource;
+use App\Models\Commune;
+use App\Models\Daira;
 use App\Models\Setting;
 use App\Models\User;
+use App\Models\Wilaya;
 use Filament\Facades\Filament;
 use Filament\Resources\Resource;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -45,6 +51,15 @@ class GlobalSearchTest extends TestCase
             'update_setting',
             'view_any_activity_log',
             'view_activity_log',
+            'view_any_wilaya',
+            'view_wilaya',
+            'update_wilaya',
+            'view_any_daira',
+            'view_daira',
+            'update_daira',
+            'view_any_commune',
+            'view_commune',
+            'update_commune',
         ])->map(fn (string $name) => Permission::firstOrCreate(['name' => $name]));
 
         $this->admin = User::factory()->create([
@@ -73,6 +88,46 @@ class GlobalSearchTest extends TestCase
         $this->assertTrue(PermissionResource::canGloballySearch());
         $this->assertTrue(SettingResource::canGloballySearch());
         $this->assertTrue(ActivityLogResource::canGloballySearch());
+        $this->assertTrue(WilayaResource::canGloballySearch());
+        $this->assertTrue(DairaResource::canGloballySearch());
+        $this->assertTrue(CommuneResource::canGloballySearch());
+    }
+
+    public function test_geography_resources_are_globally_searchable_by_localized_name_and_code(): void
+    {
+        $wilaya = Wilaya::create([
+            'code' => '16',
+            'name' => ['fr' => 'Alger', 'en' => 'Algiers', 'ar' => 'الجزائر'],
+        ]);
+
+        $daira = Daira::create([
+            'wilaya_id' => $wilaya->id,
+            'code' => '1601',
+            'name' => ['fr' => 'Sidi M\'Hamed', 'en' => 'Sidi M\'Hamed', 'ar' => 'سيدي امحمد'],
+        ]);
+
+        Commune::create([
+            'daira_id' => $daira->id,
+            'code' => '16001',
+            'name' => ['fr' => 'Alger Centre', 'en' => 'Algiers Center', 'ar' => 'الجزائر الوسطى'],
+            'price' => 400,
+            'duration' => 1,
+        ]);
+
+        $provider = Filament::getCurrentOrDefaultPanel()->getGlobalSearchProvider();
+
+        $latinResults = $provider->getResults('algiers')->getCategories();
+        $this->assertArrayHasKey(WilayaResource::getPluralModelLabel(), $latinResults);
+        $this->assertArrayHasKey(CommuneResource::getPluralModelLabel(), $latinResults);
+
+        $dairaResults = $provider->getResults('sidi')->getCategories();
+        $this->assertArrayHasKey(DairaResource::getPluralModelLabel(), $dairaResults);
+
+        $arabicResults = $provider->getResults('سيدي امحمد')->getCategories();
+        $this->assertArrayHasKey(DairaResource::getPluralModelLabel(), $arabicResults);
+
+        $codeResults = $provider->getResults('16001')->getCategories();
+        $this->assertArrayHasKey(CommuneResource::getPluralModelLabel(), $codeResults);
     }
 
     public function test_global_search_returns_results_across_all_existing_resources(): void

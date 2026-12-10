@@ -2,18 +2,23 @@
 
 namespace App\Filament\Resources\Dairas;
 
+use App\Filament\Resources\BaseResource;
+use App\Filament\Resources\Concerns\HasLocalizedNameGlobalSearch;
 use App\Filament\Resources\Dairas\Pages\CreateDaira;
 use App\Filament\Resources\Dairas\Pages\EditDaira;
 use App\Filament\Resources\Dairas\Pages\ListDairas;
 use App\Filament\Resources\Dairas\Schemas\DairaForm;
 use App\Filament\Resources\Dairas\Tables\DairasTable;
 use App\Models\Daira;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
-class DairaResource extends Resource
+class DairaResource extends BaseResource
 {
+    use HasLocalizedNameGlobalSearch;
+
     protected static ?string $model = Daira::class;
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-s-map-pin';
@@ -22,9 +27,17 @@ class DairaResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
-    public static function getNavigationBadge(): ?string
+    public static function getGlobalSearchEloquentQuery(): Builder
     {
-        return (string) static::getModel()::count();
+        return parent::getGlobalSearchEloquentQuery()->with('wilaya');
+    }
+
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        return array_filter([
+            __('Code') => $record->code,
+            __('Wilaya') => $record->wilaya?->getLocalizedName(),
+        ]);
     }
 
     public static function form(Schema $schema): Schema

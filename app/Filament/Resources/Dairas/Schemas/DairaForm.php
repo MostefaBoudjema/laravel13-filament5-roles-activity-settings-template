@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Dairas\Schemas;
 
+use App\Models\Wilaya;
 use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -13,7 +14,12 @@ class DairaForm
     {
         return $schema->components([
             Section::make()->columns(2)->schema([
-                Select::make('wilaya_id')->relationship('wilaya', 'code')->required()->searchable()->label('Wilaya'),
+                Select::make('wilaya_id')
+                    ->relationship('wilaya', 'name')
+                    ->getOptionLabelFromRecordUsing(fn (Wilaya $record): string => $record->getLocalizedName())
+                    ->required()
+                    ->disabled()
+                    ->label('Wilaya'),
                 TextInput::make('code')->maxLength(10)->nullable(),
                 TextInput::make('name.fr')->label('Name (FR)')->required(),
                 TextInput::make('name.ar')->label('Name (AR)'),

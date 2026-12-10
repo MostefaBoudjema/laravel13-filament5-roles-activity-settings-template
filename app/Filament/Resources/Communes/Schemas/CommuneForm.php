@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Communes\Schemas;
 
+use App\Models\Daira;
 use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -13,7 +14,12 @@ class CommuneForm
     {
         return $schema->components([
             Section::make()->columns(2)->schema([
-                Select::make('daira_id')->relationship('daira', 'name')->required()->searchable()->label('Daira'),
+                Select::make('daira_id')
+                    ->relationship('daira', 'name')
+                    ->getOptionLabelFromRecordUsing(fn (Daira $record): string => $record->getLocalizedName())
+                    ->required()
+                    ->disabled()
+                    ->label('Daira'),
                 TextInput::make('code')->maxLength(10)->nullable(),
                 TextInput::make('name.fr')->label('Name (FR)')->required(),
                 TextInput::make('name.ar')->label('Name (AR)'),
