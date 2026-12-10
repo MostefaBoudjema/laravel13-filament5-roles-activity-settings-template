@@ -15,7 +15,7 @@ class RolesAndPermissionsSeeder extends Seeder
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         // Create permissions for each model
-        $models = [ 'user', 'role', 'permission', 'activity_log',  'setting'];
+        $models = ['user', 'role', 'permission', 'activity_log', 'setting', 'wilaya', 'daira', 'commune'];
         $actions = ['view_any', 'view', 'create', 'update', 'delete', 'download_pdf', 'export_excel'];
 
         $allPermissions = [];

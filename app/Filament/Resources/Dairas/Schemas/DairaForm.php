@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Filament\Resources\Dairas\Schemas;
+
+use Filament\Schemas\Components\Section;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Schema;
+
+class DairaForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema->components([
+            Section::make()->columns(2)->schema([
+                Select::make('wilaya_id')->relationship('wilaya', 'code')->required()->searchable()->label('Wilaya'),
+                TextInput::make('code')->maxLength(10)->nullable(),
+                TextInput::make('name.fr')->label('Name (FR)')->required(),
+                TextInput::make('name.ar')->label('Name (AR)'),
+                TextInput::make('name.en')->label('Name (EN)'),
+            ]),
+        ]);
+    }
+}
