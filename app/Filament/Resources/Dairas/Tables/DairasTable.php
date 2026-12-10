@@ -17,16 +17,17 @@ class DairasTable
     {
         return $table
             ->columns([
-                TextColumn::make('code')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: false),
+                TextColumn::make('code')->label(__('Code'))->sortable()->searchable()->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('name')
+                    ->label(__('Name'))
                     ->getStateUsing(fn (Daira $record): string => $record->getLocalizedName())
                     ->searchable(query: fn (Builder $query, string $search): Builder => $query->whereLocalizedNameLike($search))
                     ->sortable(query: fn (Builder $query, string $direction): Builder => $query->orderByLocalizedName($direction))
                     ->toggleable(isToggledHiddenByDefault: false),
-                TextColumn::make('wilaya.code')->label('Wilaya')->sortable()->toggleable(isToggledHiddenByDefault: false),
-                TextColumn::make('communes_count')->counts('communes')->label('Communes')->toggleable(isToggledHiddenByDefault: false),
+                TextColumn::make('wilaya.code')->label(__('Wilaya'))->sortable()->toggleable(isToggledHiddenByDefault: false),
+                TextColumn::make('communes_count')->counts('communes')->label(__('Communes'))->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('communes.name')
-                    ->label('Related Communes')
+                    ->label(__('Related Communes'))
                     ->getStateUsing(fn (Daira $record): array => $record->communes->map(fn (Commune $commune): string => $commune->getLocalizedName())->all())
                     ->badge()
                     ->wrap()

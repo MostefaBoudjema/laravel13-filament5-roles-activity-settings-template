@@ -20,13 +20,13 @@ class CommuneForm
                     ->getOptionLabelFromRecordUsing(fn (Daira $record): string => $record->getLocalizedName())
                     ->required()
                     ->disabled()
-                    ->label('Daira'),
-                TextInput::make('code')->maxLength(10)->nullable(),
-                TextInput::make('name.fr')->label('Name (FR)')->required(),
-                TextInput::make('name.ar')->label('Name (AR)'),
-                TextInput::make('name.en')->label('Name (EN)'),
-                TextInput::make('price')->numeric()->default(0)->required()->suffix(__(' DA')),
-                TextInput::make('duration')->numeric()->default(1)->required()->suffix('days'),
+                    ->label(__('Daira')),
+                TextInput::make('code')->label(__('Code'))->maxLength(10)->nullable(),
+                TextInput::make('name.fr')->label(__('Name (FR)'))->required(),
+                TextInput::make('name.ar')->label(__('Name (AR)')),
+                TextInput::make('name.en')->label(__('Name (EN)')),
+                TextInput::make('price')->label(__('Price'))->numeric()->default(0)->required()->suffix(__(' DA')),
+                TextInput::make('duration')->label(__('Duration'))->numeric()->default(1)->required()->suffix(__(' days')),
                 Toggle::make('is_active')->label(__('Active'))->default(true),
             ]),
         ]);

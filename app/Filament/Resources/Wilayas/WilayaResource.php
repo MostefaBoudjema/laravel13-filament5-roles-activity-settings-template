@@ -26,6 +26,26 @@ class WilayaResource extends BaseResource
 
     protected static ?int $navigationSort = 1;
 
+    public static function getModelLabel(): string
+    {
+        return __('Wilaya');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Wilayas');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Wilayas');
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Geography');
+    }
+
     public static function getGlobalSearchResultDetails(Model $record): array
     {
         return array_filter([

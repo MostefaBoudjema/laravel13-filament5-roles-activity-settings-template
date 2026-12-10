@@ -20,11 +20,11 @@ class DairaForm
                     ->getOptionLabelFromRecordUsing(fn (Wilaya $record): string => $record->getLocalizedName())
                     ->required()
                     ->disabled()
-                    ->label('Wilaya'),
-                TextInput::make('code')->maxLength(10)->nullable(),
-                TextInput::make('name.fr')->label('Name (FR)')->required(),
-                TextInput::make('name.ar')->label('Name (AR)'),
-                TextInput::make('name.en')->label('Name (EN)'),
+                    ->label(__('Wilaya')),
+                TextInput::make('code')->label(__('Code'))->maxLength(10)->nullable(),
+                TextInput::make('name.fr')->label(__('Name (FR)'))->required(),
+                TextInput::make('name.ar')->label(__('Name (AR)')),
+                TextInput::make('name.en')->label(__('Name (EN)')),
                 Toggle::make('is_active')->label(__('Active'))->default(true),
             ]),
         ]);

@@ -27,6 +27,26 @@ class DairaResource extends BaseResource
 
     protected static ?int $navigationSort = 2;
 
+    public static function getModelLabel(): string
+    {
+        return __('Daira');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Dairas');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Dairas');
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Geography');
+    }
+
     public static function getGlobalSearchEloquentQuery(): Builder
     {
         return parent::getGlobalSearchEloquentQuery()->with('wilaya');

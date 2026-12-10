@@ -17,15 +17,16 @@ class WilayasTable
     {
         return $table
             ->columns([
-                TextColumn::make('code')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: false),
+                TextColumn::make('code')->label(__('Code'))->sortable()->searchable()->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('name')
+                    ->label(__('Name'))
                     ->getStateUsing(fn (Wilaya $record): string => $record->getLocalizedName())
                     ->searchable(query: fn (Builder $query, string $search): Builder => $query->whereLocalizedNameLike($search))
                     ->sortable(query: fn (Builder $query, string $direction): Builder => $query->orderByLocalizedName($direction))
                     ->toggleable(isToggledHiddenByDefault: false),
-                TextColumn::make('dairas_count')->counts('dairas')->label('Dairas')->toggleable(isToggledHiddenByDefault: false),
+                TextColumn::make('dairas_count')->counts('dairas')->label(__('Dairas'))->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('dairas.name')
-                    ->label('Related Dairas')
+                    ->label(__('Related Dairas'))
                     ->getStateUsing(fn (Wilaya $record): array => $record->dairas->map(fn (Daira $daira): string => $daira->getLocalizedName())->all())
                     ->badge()
                     ->wrap()
@@ -35,7 +36,7 @@ class WilayasTable
                     ->label(__('Active'))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: false),
-                TextColumn::make('created_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')->label(__('Created at'))->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->actions([EditAction::make(), DeleteAction::make()])
             ->defaultSort('code');

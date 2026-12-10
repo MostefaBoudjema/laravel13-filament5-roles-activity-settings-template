@@ -27,6 +27,26 @@ class CommuneResource extends BaseResource
 
     protected static ?int $navigationSort = 3;
 
+    public static function getModelLabel(): string
+    {
+        return __('Commune');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Communes');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Communes');
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Geography');
+    }
+
     public static function getGlobalSearchEloquentQuery(): Builder
     {
         return parent::getGlobalSearchEloquentQuery()->with('daira');
