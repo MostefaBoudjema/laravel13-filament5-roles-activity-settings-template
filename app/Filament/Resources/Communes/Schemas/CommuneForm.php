@@ -6,6 +6,7 @@ use App\Models\Daira;
 use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
 class CommuneForm
@@ -26,6 +27,7 @@ class CommuneForm
                 TextInput::make('name.en')->label('Name (EN)'),
                 TextInput::make('price')->numeric()->default(0)->required()->suffix(__(' DA')),
                 TextInput::make('duration')->numeric()->default(1)->required()->suffix('days'),
+                Toggle::make('is_active')->label(__('Active'))->default(true),
             ]),
         ]);
     }

@@ -9,10 +9,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Wilaya extends Model
 {
     use HasLocalizedName;
-    protected $fillable = ['code', 'name'];
+    protected $fillable = ['code', 'name', 'is_active'];
 
     protected $casts = [
         'name' => 'array',
+        'is_active' => 'boolean',
     ];
 
     public function dairas(): HasMany

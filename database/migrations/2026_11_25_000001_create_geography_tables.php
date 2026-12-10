@@ -13,6 +13,7 @@ return new class extends Migration
             $table->id();
             $table->string('code', 4)->unique();
             $table->json('name');
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
 
@@ -21,6 +22,7 @@ return new class extends Migration
             $table->foreignId('wilaya_id')->constrained()->cascadeOnDelete();
             $table->string('code', 10)->nullable()->index();
             $table->json('name');
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
 
@@ -31,6 +33,7 @@ return new class extends Migration
             $table->json('name');
             $table->decimal('price', 10, 2); // delivery price in DZD
             $table->unsignedSmallInteger('duration'); // delivery time in days
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

@@ -7,6 +7,7 @@ use App\Models\Wilaya;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -29,6 +30,10 @@ class WilayasTable
                     ->badge()
                     ->wrap()
                     ->width('15rem')
+                    ->toggleable(isToggledHiddenByDefault: false),
+                ToggleColumn::make('is_active')
+                    ->label(__('Active'))
+                    ->sortable()
                     ->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('created_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])

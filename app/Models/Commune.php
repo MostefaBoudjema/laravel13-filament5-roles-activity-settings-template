@@ -9,12 +9,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Commune extends Model
 {
     use HasLocalizedName;
-    protected $fillable = ['daira_id', 'code', 'name', 'price', 'duration'];
+    protected $fillable = ['daira_id', 'code', 'name', 'price', 'duration', 'is_active'];
 
     protected $casts = [
         'name' => 'array',
         'price' => 'decimal:2',
         'duration' => 'integer',
+        'is_active' => 'boolean',
     ];
 
     public function daira(): BelongsTo

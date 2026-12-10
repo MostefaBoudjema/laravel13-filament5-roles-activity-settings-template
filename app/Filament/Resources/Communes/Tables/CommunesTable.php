@@ -6,6 +6,7 @@ use App\Models\Commune;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -22,8 +23,12 @@ class CommunesTable
                     ->sortable(query: fn (Builder $query, string $direction): Builder => $query->orderByLocalizedName($direction))
                     ->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('daira.name')->label('Daira')->getStateUsing(fn (Commune $record): string => $record->daira?->getLocalizedName() ?? '')->sortable()->toggleable(isToggledHiddenByDefault: false),
-                TextColumn::make('price')->suffix(__(' DA'))->sortable()->toggleable(isToggledHiddenByDefault: false),
+                TextColumn::make('price')->numeric()->suffix(__(' DA'))->sortable()->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('duration')->suffix(' days')->sortable()->toggleable(isToggledHiddenByDefault: false),
+                ToggleColumn::make('is_active')
+                    ->label(__('Active'))
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: false),
             ])
             ->actions([EditAction::make(), DeleteAction::make()]);
     }

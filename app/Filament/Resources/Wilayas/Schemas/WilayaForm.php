@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Wilayas\Schemas;
 
 use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
 class WilayaForm
@@ -16,6 +17,7 @@ class WilayaForm
                 TextInput::make('name.fr')->label('Name (FR)')->required(),
                 TextInput::make('name.ar')->label('Name (AR)'),
                 TextInput::make('name.en')->label('Name (EN)'),
+                Toggle::make('is_active')->label(__('Active'))->default(true),
             ]),
         ]);
     }

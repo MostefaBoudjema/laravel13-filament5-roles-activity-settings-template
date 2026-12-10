@@ -6,6 +6,7 @@ use App\Models\Wilaya;
 use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
 class DairaForm
@@ -24,6 +25,7 @@ class DairaForm
                 TextInput::make('name.fr')->label('Name (FR)')->required(),
                 TextInput::make('name.ar')->label('Name (AR)'),
                 TextInput::make('name.en')->label('Name (EN)'),
+                Toggle::make('is_active')->label(__('Active'))->default(true),
             ]),
         ]);
     }

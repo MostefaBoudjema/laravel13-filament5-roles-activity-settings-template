@@ -10,10 +10,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Daira extends Model
 {
     use HasLocalizedName;
-    protected $fillable = ['wilaya_id', 'code', 'name'];
+    protected $fillable = ['wilaya_id', 'code', 'name', 'is_active'];
 
     protected $casts = [
         'name' => 'array',
+        'is_active' => 'boolean',
     ];
 
     public function wilaya(): BelongsTo

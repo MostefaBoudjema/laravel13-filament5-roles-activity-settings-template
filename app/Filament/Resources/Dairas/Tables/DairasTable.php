@@ -7,6 +7,7 @@ use App\Models\Daira;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -30,6 +31,10 @@ class DairasTable
                     ->badge()
                     ->wrap()
                     ->width('15rem')
+                    ->toggleable(isToggledHiddenByDefault: false),
+                ToggleColumn::make('is_active')
+                    ->label(__('Active'))
+                    ->sortable()
                     ->toggleable(isToggledHiddenByDefault: false),
             ])
             ->actions([EditAction::make(), DeleteAction::make()]);

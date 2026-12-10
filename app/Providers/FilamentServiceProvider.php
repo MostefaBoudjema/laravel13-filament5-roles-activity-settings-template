@@ -77,6 +77,7 @@ class FilamentServiceProvider extends PanelProvider
             ->discoverWidgets(app_path('Filament/Widgets'), app()->getNamespace() . 'Filament\\Widgets')
             ->discoverPages(app_path('Filament/Pages'), app()->getNamespace() . 'Filament\\Pages')
             ->navigationGroups([
+                NavigationGroup::make()->label(fn () => __('Geography')),
                 NavigationGroup::make()->label(fn () => __('Security')),
                 NavigationGroup::make()->label(fn () => __('Settings')),
             ])
