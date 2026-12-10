@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Policies\ActivityPolicy;
 use App\Policies\PermissionPolicy;
 use App\Policies\RolePolicy;
+use BezhanSalleh\LanguageSwitch\LanguageSwitch;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Filament\Tables\Table;
@@ -52,7 +53,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Permission::class, PermissionPolicy::class);
         Gate::policy(Activity::class, ActivityPolicy::class);
 
-        \BezhanSalleh\LanguageSwitch\LanguageSwitch::configureUsing(function (\BezhanSalleh\LanguageSwitch\LanguageSwitch $switch) {
+        LanguageSwitch::configureUsing(function (LanguageSwitch $switch) {
             $switch
                 ->locales(['ar', 'en', 'fr'])
                 ->renderHook(\Filament\View\PanelsRenderHook::USER_MENU_PROFILE_AFTER);

@@ -6,6 +6,7 @@ use App\Filament\GlobalSearch\AutoGlobalSearchProvider;
 use App\Http\Middleware\EnsureFilamentUserHasRole;
 use App\Models\Setting;
 use Closure;
+use Filament\FontProviders\GoogleFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -41,7 +42,7 @@ class FilamentServiceProvider extends PanelProvider
             ->globalSearch(AutoGlobalSearchProvider::class)
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->globalSearchDebounce('750ms')
-            ->font('Cairo')
+            ->font('Cairo', provider: GoogleFontProvider::class)
             ->brandName(config('app.name'))
             ->brandLogo($this->settingUrl('logo', 'logo.png'))
             ->darkModeBrandLogo($this->settingUrl('logo', 'logo.png'))

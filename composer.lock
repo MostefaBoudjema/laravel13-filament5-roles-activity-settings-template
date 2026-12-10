@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "503aa62f5bf204ca8829bc254a40fb50",
+    "content-hash": "a75ccb8a3c9b0139ad10dcfad76deaa6",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -85,16 +85,16 @@
         },
         {
             "name": "bezhansalleh/filament-language-switch",
-            "version": "4.3.0",
+            "version": "5.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bezhanSalleh/filament-language-switch.git",
-                "reference": "18a199c0573de0513dee3de3c0d417fd92fbdb2a"
+                "reference": "f22e68f9301a3452dedf41745d8b2419d8bcfa98"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bezhanSalleh/filament-language-switch/zipball/18a199c0573de0513dee3de3c0d417fd92fbdb2a",
-                "reference": "18a199c0573de0513dee3de3c0d417fd92fbdb2a",
+                "url": "https://api.github.com/repos/bezhanSalleh/filament-language-switch/zipball/f22e68f9301a3452dedf41745d8b2419d8bcfa98",
+                "reference": "f22e68f9301a3452dedf41745d8b2419d8bcfa98",
                 "shasum": ""
             },
             "require": {
@@ -109,16 +109,15 @@
                 "laravel/pint": "^1.0",
                 "nunomaduro/collision": "^8.0",
                 "orchestra/testbench": "^9.0|^10.0|^11.0",
-                "pestphp/pest": "^3.8|^4.0",
-                "pestphp/pest-plugin-laravel": "^3.2|^4.0",
-                "pestphp/pest-plugin-livewire": "^3.0|^4.0",
-                "pestphp/pest-plugin-type-coverage": "^3.6|^4.0",
+                "pestphp/pest": "^3.8|^4.0|^5.0",
+                "pestphp/pest-plugin-laravel": "^3.2|^4.0|^5.0",
+                "pestphp/pest-plugin-livewire": "^3.0|^4.0|^5.0",
+                "pestphp/pest-plugin-type-coverage": "^3.6|^4.0|^5.0",
                 "phpstan/extension-installer": "^1.4",
                 "phpstan/phpstan": "^2.1",
                 "phpstan/phpstan-deprecation-rules": "^2.0",
                 "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/phpunit": "^11.0|^12.0",
-                "rector/jack": "^0.4.0",
+                "phpunit/phpunit": "^11.0|^12.0|^13.0",
                 "rector/rector": "^2.2",
                 "spatie/laravel-ray": "^1.43"
             },
@@ -160,7 +159,7 @@
             ],
             "support": {
                 "issues": "https://github.com/bezhanSalleh/filament-language-switch/issues",
-                "source": "https://github.com/bezhanSalleh/filament-language-switch/tree/4.3.0"
+                "source": "https://github.com/bezhanSalleh/filament-language-switch/tree/5.1.0"
             },
             "funding": [
                 {
@@ -168,7 +167,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-04-05T00:51:57+00:00"
+            "time": "2026-11-05T07:08:23+00:00"
         },
         {
             "name": "blade-ui-kit/blade-heroicons",
