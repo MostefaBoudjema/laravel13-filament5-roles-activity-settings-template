@@ -11,6 +11,7 @@ use BezhanSalleh\LanguageSwitch\LanguageSwitch;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
@@ -21,7 +22,6 @@ use Spatie\Permission\Middleware\RoleMiddleware;
 use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
-use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Log;
 
 class AppServiceProvider extends ServiceProvider
@@ -55,25 +55,25 @@ class AppServiceProvider extends ServiceProvider
 
         LanguageSwitch::configureUsing(function (LanguageSwitch $switch) {
             $switch
-                ->locales(['ar', 'en', 'fr'])
+                ->locales(['ar', 'fr', 'en'])
                 ->renderHook(\Filament\View\PanelsRenderHook::USER_MENU_PROFILE_AFTER);
         });
 
         Table::configureUsing(function (Table $table): void {
             $table
                 ->defaultNumberLocale(fn (): ?string => str_starts_with(app()->getLocale(), 'ar') ? 'en' : null)
-                ->defaultDateDisplayFormat('d-m-Y')
-                ->defaultDateTimeDisplayFormat('d-m-Y H:i')
+                ->defaultDateDisplayFormat('d M Y')
+                ->defaultDateTimeDisplayFormat('d M Y H:i')
                 ->paginationPageOptions([10, 20, 30, 50, 100, 'all'])
                 ->defaultPaginationPageOption(20);  
         });
 
         \Filament\Forms\Components\DatePicker::configureUsing(function (\Filament\Forms\Components\DatePicker $datePicker): void {
-            $datePicker->displayFormat('d-m-Y')->native(false);
+            $datePicker->displayFormat('d M Y')->native(false);
         });
 
         \Filament\Forms\Components\DateTimePicker::configureUsing(function (\Filament\Forms\Components\DateTimePicker $dateTimePicker): void {
-            $dateTimePicker->displayFormat('d-m-Y H:i')->native(false);
+            $dateTimePicker->displayFormat('d M Y H:i')->native(false);
         });
 
         Lang::handleMissingKeysUsing(function (string $key, array $replacements, string $locale) {

@@ -8,7 +8,7 @@ if (!function_exists('birthday')) {
         $date = DateTime::createFromFormat('dmy', $dateString);
 
         // Return the formatted date (or null if the input is invalid)
-        return $date ? $date->format('d-m-Y') : null;
+        return $date ? $date->format('d M Y') : null;
     }
 }
 

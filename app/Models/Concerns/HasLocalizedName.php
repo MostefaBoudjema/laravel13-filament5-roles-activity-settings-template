@@ -22,7 +22,7 @@ trait HasLocalizedName
         $locale ??= app()->getLocale();
         $fallback = config('app.fallback_locale', 'en');
 
-        foreach ([$locale, $fallback, 'fr', 'en', 'ar'] as $key) {
+        foreach ([$locale, $fallback, 'ar', 'fr', 'en'] as $key) {
             if (! empty($names[$key])) {
                 return (string) $names[$key];
             }

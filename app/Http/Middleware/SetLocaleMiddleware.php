@@ -15,7 +15,7 @@ class SetLocaleMiddleware
     {
         $locale = session('locale', config('app.locale'));
 
-        if (in_array($locale, ['ar', 'en', 'fr'], true)) {
+        if (in_array($locale, ['ar', 'fr', 'en'], true)) {
             app()->setLocale($locale);
         }
 

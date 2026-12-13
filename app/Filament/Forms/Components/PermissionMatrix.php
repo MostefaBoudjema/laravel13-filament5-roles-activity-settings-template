@@ -10,7 +10,7 @@ class PermissionMatrix extends Field
     protected string $view = 'filament.forms.components.permission-matrix';
 
     /**
-     * The ordered list of actions (X-axis columns).
+     * The ordered list of actions (X-axis columns). 
      */
     protected array $actions = ['view_any', 'view', 'create', 'update', 'delete', 'download_pdf', 'export_excel'];
 
