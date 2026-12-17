@@ -21,13 +21,19 @@ class RoleForm
         $groupedPermissions = Permission::query()
             ->orderBy('name')
             ->get()
-            ->groupBy(fn (Permission $permission) => static::extractGroupKey($permission->name));
+            ->groupBy(fn (Permission $permission) => static::extractGroupKey($permission->name))
+            ->sortByDesc(fn ($permissions) => $permissions->count());
 
         $fieldNames = [];
 
         $sections = $groupedPermissions
             ->map(function ($permissions, string $groupKey) use (&$fieldNames) {
-                $options = $permissions->pluck('name', 'id')->all();
+                $options = $permissions
+                    ->mapWithKeys(fn (Permission $permission) => [
+                        $permission->id => static::formatPermissionLabel($permission->name, $groupKey),
+                    ])
+                    ->all();
+
                 $optionIds = array_keys($options);
                 $fieldName = 'permissions_' . Str::slug($groupKey, '_');
                 $fieldNames[] = $fieldName;
@@ -71,10 +77,9 @@ class RoleForm
                 Tabs::make(__('Permissions'))
                     ->columnSpanFull()
                     ->tabs([
-
                         Tab::make(__('Cards'))
                             ->schema([
-                                Grid::make(2)
+                                Grid::make(3)
                                     ->schema($sections)
                                     ->columnSpanFull()
                                     ->saveRelationshipsUsing(function (Model $record, array $state) use ($fieldNames) {
@@ -91,7 +96,7 @@ class RoleForm
                                         }
                                     }),
                             ]),
-                            
+
                         Tab::make(__('Matrix'))
                             ->schema([
                                 PermissionMatrix::make('permissions')
@@ -100,6 +105,41 @@ class RoleForm
                             ]),
                     ]),
             ]);
+    }
+
+    protected static function formatPermissionLabel(string $permissionName, string $groupKey): string
+    {
+        $normalizedName = (string) Str::of($permissionName)
+            ->replace(['-', '_'], ' ')
+            ->squish()
+            ->lower();
+
+        $normalizedGroup = (string) Str::of($groupKey)
+            ->replace(['-', '_'], ' ')
+            ->squish()
+            ->lower();
+
+        // Map canonical group keys back to their actual permission suffixes
+        $suffixes = match ($groupKey) {
+            'activity_log' => ['activity log', $normalizedGroup],
+            'dashboard' => ['stats dashboard', 'dashboard', $normalizedGroup],
+            default => array_values(array_unique(array_filter([
+                $normalizedGroup,
+                Str::singular($normalizedGroup),
+                Str::plural($normalizedGroup),
+            ]))),
+        };
+
+        $label = $normalizedName;
+
+        foreach ($suffixes as $suffix) {
+            if ($suffix !== '' && preg_match('/(?:^|\s)' . preg_quote($suffix, '/') . '$/', $label)) {
+                $label = trim((string) preg_replace('/(?:\s|^)' . preg_quote($suffix, '/') . '$/', '', $label));
+                break;
+            }
+        }
+
+        return Str::headline($label !== '' ? $label : $normalizedName);
     }
 
     protected static function extractGroupKey(string $permissionName): string
