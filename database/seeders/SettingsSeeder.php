@@ -15,7 +15,7 @@ class SettingsSeeder extends Seeder
     {
         $settingsToSeed = [
             'logo' => "",
-            'favicon' => 'public/favicon.ico',
+            'favicon' => '',
         ];
 
         foreach ($settingsToSeed as $key => $value) {
