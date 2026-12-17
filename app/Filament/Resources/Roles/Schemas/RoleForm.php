@@ -39,7 +39,6 @@ class RoleForm
                             ->hiddenLabel()
                             ->options($options)
                             ->columns(2)
-                            ->bulkToggleable()
                             ->afterStateHydrated(function (CheckboxList $component, ?Model $record) use ($optionIds) {
                                 if (! $record) {
                                     return;
