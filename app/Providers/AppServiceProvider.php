@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Listeners\LogAuthenticationActivity;
+use Carbon\Translator;
 use App\Models\User;
 use App\Policies\ActivityPolicy;
 use App\Policies\PermissionPolicy;
@@ -80,6 +80,25 @@ class AppServiceProvider extends ServiceProvider
             // Silently return the key as-is (Laravel default behavior) — no log spam
             return null;
         });
+
+        
+        $arabicMonths = [
+            'جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان',
+            'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+        ];
+
+        $arabicTranslations = [
+            'months' => $arabicMonths,
+            'months_short' => $arabicMonths,
+            'months_standalone' => $arabicMonths,
+        ];
+
+        Translator::get('ar')->setTranslations($arabicTranslations);
+
+        $currentCarbonLocale = \Illuminate\Support\Carbon::getLocale();
+        \Illuminate\Support\Carbon::setLocale('ar');
+        \Illuminate\Support\Carbon::getTranslator()->setTranslations($arabicTranslations);
+        \Illuminate\Support\Carbon::setLocale($currentCarbonLocale);
 
     }
 }

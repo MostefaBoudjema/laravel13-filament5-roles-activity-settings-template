@@ -1,5 +1,5 @@
 <?php
 
 return array (
-  'direction' => 'ltr',
+  'direction' => 'rtl',
 );
