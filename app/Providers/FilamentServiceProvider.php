@@ -15,12 +15,14 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class FilamentServiceProvider extends PanelProvider
@@ -79,6 +81,7 @@ class FilamentServiceProvider extends PanelProvider
             ->discoverPages(app_path('Filament/Pages'), app()->getNamespace() . 'Filament\\Pages')
             ->navigationGroups([
                 NavigationGroup::make()->label(fn () => __('Geography')),
+                NavigationGroup::make()->label(fn () => __('Administration')),
                 NavigationGroup::make()->label(fn () => __('Security')),
                 NavigationGroup::make()->label(fn () => __('Settings')),
             ])
@@ -93,6 +96,10 @@ class FilamentServiceProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->renderHook(
+                PanelsRenderHook::TOPBAR_LOGO_AFTER,
+                fn () => $this->appName()
+            )
             ->authMiddleware([
                 Authenticate::class,
                 EnsureFilamentUserHasRole::class,
@@ -109,5 +116,16 @@ class FilamentServiceProvider extends PanelProvider
 
             return $path ? url("/storage/{$path}") : asset($fallback);
         };
+    }
+
+    private function appName(): HtmlString
+    {
+        $appname = config('app.name');
+
+        return new HtmlString(
+            '<span class="ml-4 font-bold text-primary-600 dark:text-primary-400" style="font-size: 16pt;">'
+            . e($appname)
+            . '</span>'
+        );
     }
 }
