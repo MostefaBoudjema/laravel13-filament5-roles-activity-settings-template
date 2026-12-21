@@ -16,7 +16,7 @@ abstract class BaseResource extends Resource
     // protected static string|BackedEnum|null $navigationIcon = Heroicon::User;
     public static function getNavigationBadge(): ?string
     {
-        return static::getModel()::count();
+        return (string) static::getEloquentQuery()->count();
     }
 
     /**
