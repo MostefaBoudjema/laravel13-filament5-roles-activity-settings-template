@@ -189,11 +189,8 @@ class SettingResource extends BaseResource
             ->actions([
                 EditAction::make(),
             ])
-            ->bulkActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+ 
+            ;
     }
 
     public static function canCreate(): bool

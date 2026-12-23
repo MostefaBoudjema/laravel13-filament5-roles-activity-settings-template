@@ -13,7 +13,7 @@ class EditSetting extends BaseEditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\DeleteAction::make(),
+            // Actions\DeleteAction::make(),
         ];
     }
 protected function mutateFormDataBeforeFill(array $data): array
