@@ -5,8 +5,12 @@ namespace App\Providers;
 use App\Filament\GlobalSearch\AutoGlobalSearchProvider;
 use App\Http\Middleware\EnsureFilamentUserHasRole;
 use App\Models\Setting;
+use BezhanSalleh\LanguageSwitch\LanguageSwitch;
 use Closure;
 use Filament\FontProviders\GoogleFontProvider;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Select;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -15,6 +19,8 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
+use Filament\Support\Facades\FilamentView;
+use Filament\Tables\Table;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -27,6 +33,14 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class FilamentServiceProvider extends PanelProvider
 {
+    public function boot(): void
+    {
+        $this->configureLanguageSwitch();
+        $this->configureTables();
+        $this->configureForms();
+        $this->registerRenderHooks();
+    }
+
     public function panel(Panel $panel): Panel
     {
         return $panel
@@ -68,17 +82,17 @@ class FilamentServiceProvider extends PanelProvider
                     600 => '106, 97, 66',
                     700 => '82, 75, 50',
                     800 => '56, 51, 33',
-                    900 =>  '15, 23, 25' ,     // Dark theme secondary background/cards
-                    950 =>  '10, 16, 22'     // Dark theme main background
+                    900 => '15, 23, 25',     // Dark theme secondary background/cards
+                    950 => '10, 16, 22',     // Dark theme main background
                 ],
-     
+
             ])
             ->maxContentWidth(Width::Full)
             ->sidebarWidth('16rem')
             ->sidebarCollapsibleOnDesktop()
-            ->discoverResources(app_path('Filament/Resources'), app()->getNamespace() . 'Filament\\Resources')
-            ->discoverWidgets(app_path('Filament/Widgets'), app()->getNamespace() . 'Filament\\Widgets')
-            ->discoverPages(app_path('Filament/Pages'), app()->getNamespace() . 'Filament\\Pages')
+            ->discoverResources(app_path('Filament/Resources'), app()->getNamespace().'Filament\\Resources')
+            ->discoverWidgets(app_path('Filament/Widgets'), app()->getNamespace().'Filament\\Widgets')
+            ->discoverPages(app_path('Filament/Pages'), app()->getNamespace().'Filament\\Pages')
             ->navigationGroups([
                 NavigationGroup::make()->label(fn () => __('Geography')),
                 NavigationGroup::make()->label(fn () => __('Administration')),
@@ -106,6 +120,71 @@ class FilamentServiceProvider extends PanelProvider
             ]);
     }
 
+    private function configureLanguageSwitch(): void
+    {
+        LanguageSwitch::configureUsing(function (LanguageSwitch $switch): void {
+            $switch
+                ->locales(['ar', 'fr', 'en'])
+                ->renderHook(PanelsRenderHook::USER_MENU_PROFILE_AFTER);
+        });
+    }
+
+    private function configureTables(): void
+    {
+        Table::configureUsing(function (Table $table): void {
+            $isArabic = app()->getLocale() === 'ar';
+
+            $table
+                ->defaultNumberLocale(fn (): ?string => str_starts_with(app()->getLocale(), 'ar') ? 'en' : null)
+                ->defaultDateDisplayFormat($isArabic ? "d M\u{200E} Y" : 'd M Y')
+                ->defaultDateTimeDisplayFormat($isArabic ? "d M\u{200E} Y H:i" : 'd M Y H:i')
+                ->paginationPageOptions([10, 20, 30, 50, 100, 'all'])
+                ->defaultPaginationPageOption(10);
+        });
+    }
+
+    private function configureForms(): void
+    {
+        DatePicker::configureUsing(function (DatePicker $datePicker): void {
+            $datePicker->displayFormat('d M Y')->native(false);
+        });
+
+        DateTimePicker::configureUsing(function (DateTimePicker $dateTimePicker): void {
+            $dateTimePicker->displayFormat('d M Y H:i')->native(false);
+        });
+
+        Select::configureUsing(function (Select $select): void {
+            $select->forceSearchCaseInsensitive();
+        });
+    }
+
+    private function registerRenderHooks(): void
+    {
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::HEAD_END,
+            function (): string {
+                if (app()->getLocale() === 'ar' && __('filament-panels::layout.direction') === 'ltr') {
+                    return <<<'HTML'
+                    <style>
+                        .fi-input-wrp-suffix {
+                            order: -1;
+                            border-inline-start-width: 0 !important;
+                            border-inline-end-width: 1px;
+                        }
+
+                        .fi-ta-text-item,
+                        .fi-ta-header-cell {
+                            direction: rtl;
+                        }
+                    </style>
+                    HTML;
+                }
+
+                return '';
+            },
+        );
+    }
+
     private function settingUrl(string $key, string $fallback): Closure
     {
         return function () use ($key, $fallback): string {
@@ -124,8 +203,8 @@ class FilamentServiceProvider extends PanelProvider
 
         return new HtmlString(
             '<span class="ml-4 font-bold text-primary-600 dark:text-primary-400" style="font-size: 16pt;">'
-            . e($appname)
-            . '</span>'
+            .e($appname)
+            .'</span>'
         );
     }
 }
