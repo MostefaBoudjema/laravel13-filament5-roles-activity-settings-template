@@ -20,7 +20,7 @@ class DairasTable
                 TextColumn::make('code')
                     ->label(__('Code'))
                     ->sortable()
-                    ->searchable(query: function (Builder $query, string $search): Builder {
+                    ->searchable(isIndividual: true, isGlobal: false, query: function (Builder $query, string $search): Builder {
                         $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_strtolower(trim($search), 'UTF-8'));
                         $qualifiedColumn = $query->qualifyColumn('code');
 
@@ -30,13 +30,13 @@ class DairasTable
                 TextColumn::make('name')
                     ->label(__('Name'))
                     ->getStateUsing(fn (Daira $record): string => $record->getLocalizedName())
-                    ->searchable(query: fn (Builder $query, string $search): Builder => $query->whereLocalizedNameLike($search))
+                    ->searchable(isIndividual: true, isGlobal: false, query: fn (Builder $query, string $search): Builder => $query->whereLocalizedNameLike($search))
                     ->sortable(query: fn (Builder $query, string $direction): Builder => $query->orderByLocalizedName($direction))
                     ->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('wilaya.code')
                     ->label(__('Wilaya'))
                     ->sortable()
-                    ->searchable(query: function (Builder $query, string $search): Builder {
+                    ->searchable(isIndividual: true, isGlobal: false, query: function (Builder $query, string $search): Builder {
                         $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_strtolower(trim($search), 'UTF-8'));
 
                         return $query->whereHas('wilaya', function (Builder $wilayaQuery) use ($escaped): void {
@@ -49,6 +49,11 @@ class DairasTable
                 TextColumn::make('communes.name')
                     ->label(__('Related Communes'))
                     ->getStateUsing(fn (Daira $record): array => $record->communes->map(fn (Commune $commune): string => $commune->getLocalizedName())->all())
+                    ->searchable(
+                        isIndividual: true,
+                        isGlobal: false,
+                        query: fn (Builder $query, string $search): Builder => $query->whereHas('communes', fn (Builder $communeQuery): Builder => $communeQuery->whereLocalizedNameLike($search)),
+                    )
                     ->badge()
                     ->wrap()
                     ->width('15rem')
