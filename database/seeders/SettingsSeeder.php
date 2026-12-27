@@ -16,6 +16,7 @@ class SettingsSeeder extends Seeder
         $settingsToSeed = [
             'logo' => "",
             'favicon' => '',
+            'currency' => 'DA',
         ];
 
         foreach ($settingsToSeed as $key => $value) {

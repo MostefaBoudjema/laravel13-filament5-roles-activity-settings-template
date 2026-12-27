@@ -77,6 +77,11 @@ class AppServiceProvider extends ServiceProvider
         \Filament\Forms\Components\DateTimePicker::configureUsing(function (\Filament\Forms\Components\DateTimePicker $dateTimePicker): void {
             $dateTimePicker->displayFormat('d M Y H:i')->native(false);
         });
+
+        \Filament\Forms\Components\Select::configureUsing(function (\Filament\Forms\Components\Select $select): void {
+            $select->forceSearchCaseInsensitive();
+        });
+
         \Filament\Support\Facades\FilamentView::registerRenderHook(
             \Filament\View\PanelsRenderHook::HEAD_END,
             function (): string {
