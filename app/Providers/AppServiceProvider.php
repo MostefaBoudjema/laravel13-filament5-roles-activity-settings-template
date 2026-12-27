@@ -60,12 +60,14 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Table::configureUsing(function (Table $table): void {
+            $isArabic = app()->getLocale() === 'ar';
+
             $table
                 ->defaultNumberLocale(fn (): ?string => str_starts_with(app()->getLocale(), 'ar') ? 'en' : null)
-                ->defaultDateDisplayFormat('d M Y')
-                ->defaultDateTimeDisplayFormat('d M Y H:i')
+                ->defaultDateDisplayFormat($isArabic ? "d M\u{200E} Y" : 'd M Y')
+                ->defaultDateTimeDisplayFormat($isArabic ? "d M\u{200E} Y H:i" : 'd M Y H:i')
                 ->paginationPageOptions([10, 20, 30, 50, 100, 'all'])
-                ->defaultPaginationPageOption(20);  
+                ->defaultPaginationPageOption(10);
         });
 
         \Filament\Forms\Components\DatePicker::configureUsing(function (\Filament\Forms\Components\DatePicker $datePicker): void {
@@ -75,7 +77,29 @@ class AppServiceProvider extends ServiceProvider
         \Filament\Forms\Components\DateTimePicker::configureUsing(function (\Filament\Forms\Components\DateTimePicker $dateTimePicker): void {
             $dateTimePicker->displayFormat('d M Y H:i')->native(false);
         });
+        \Filament\Support\Facades\FilamentView::registerRenderHook(
+            \Filament\View\PanelsRenderHook::HEAD_END,
+            function (): string {
+                if (app()->getLocale() === 'ar' && __('filament-panels::layout.direction') === 'ltr') {
+                    return <<<'HTML'
+                    <style>
+                        .fi-input-wrp-suffix {
+                            order: -1;
+                            border-inline-start-width: 0 !important;
+                            border-inline-end-width: 1px;
+                        }
 
+                        .fi-ta-text-item,
+                        .fi-ta-header-cell {
+                            direction: rtl;
+                        }
+                    </style>
+                    HTML;
+                }
+
+                return '';
+            },
+        );
         Lang::handleMissingKeysUsing(function (string $key, array $replacements, string $locale) {
             // Silently return the key as-is (Laravel default behavior) — no log spam
             return null;
