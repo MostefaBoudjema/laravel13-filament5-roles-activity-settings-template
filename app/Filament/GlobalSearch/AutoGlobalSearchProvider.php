@@ -7,14 +7,11 @@ use Filament\Facades\Filament;
 use Filament\GlobalSearch\GlobalSearchResult;
 use Filament\GlobalSearch\GlobalSearchResults;
 use Filament\GlobalSearch\Providers\Contracts\GlobalSearchProvider;
-use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use ReflectionProperty;
 use Throwable;
-
-use function Filament\Support\generate_search_column_expression;
-use function Filament\Support\generate_search_term_expression;
 
 class AutoGlobalSearchProvider implements GlobalSearchProvider
 {
@@ -89,7 +86,7 @@ class AutoGlobalSearchProvider implements GlobalSearchProvider
     /**
      * @param  class-string<\Filament\Resources\Resource>  $resource
      */
-    private function getFallbackResults(string $resource, string $search): \Illuminate\Support\Collection
+    private function getFallbackResults(string $resource, string $search): Collection
     {
         if (! $this->isResourceSearchable($resource) || ! $resource::canAccess()) {
             return collect();
@@ -152,24 +149,29 @@ class AutoGlobalSearchProvider implements GlobalSearchProvider
      */
     private function applyAttributeConstraints(Builder $query, array $attributes, string $search): void
     {
-        /** @var Connection $databaseConnection */
-        $databaseConnection = $query->getConnection();
-        $search = generate_search_term_expression($search, null, $databaseConnection);
+        $search = mb_substr(trim($search), 0, 1000, 'UTF-8');
+
+        if ($search === '') {
+            return;
+        }
 
         $searchWords = array_filter(
             str_getcsv(preg_replace('/(\s|\x{3164}|\x{1160})+/u', ' ', $search), separator: ' ', escape: '\\'),
             fn ($word): bool => filled($word),
         );
 
+        if (count($searchWords) > 50) {
+            $searchWords = [$search];
+        }
+
         foreach ($searchWords as $searchWord) {
-            $query->where(function (Builder $query) use ($attributes, $searchWord, $databaseConnection): void {
+            $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_strtolower(trim($searchWord), 'UTF-8'));
+
+            $query->where(function (Builder $query) use ($attributes, $escaped): void {
                 foreach ($attributes as $index => $attribute) {
-                    $whereClause = $index === 0 ? 'where' : 'orWhere';
-                    $query->{$whereClause}(
-                        generate_search_column_expression($query->qualifyColumn($attribute), null, $databaseConnection),
-                        'like',
-                        "%{$searchWord}%",
-                    );
+                    $clause = $index === 0 ? 'whereRaw' : 'orWhereRaw';
+                    $qualifiedColumn = $query->qualifyColumn($attribute);
+                    $query->{$clause}("LOWER({$qualifiedColumn}) LIKE ?", ["%{$escaped}%"]);
                 }
             });
         }
@@ -187,7 +189,7 @@ class AutoGlobalSearchProvider implements GlobalSearchProvider
 
         try {
             /** @var Model $model */
-            $model = new $modelClass();
+            $model = new $modelClass;
             $columns = $model->getConnection()->getSchemaBuilder()->getColumns($model->getTable());
 
             $stringColumns = [];

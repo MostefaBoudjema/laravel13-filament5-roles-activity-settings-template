@@ -3,645 +3,572 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class WilayasTableSeeder extends Seeder
 {
-
-    /**
-     * Auto generated seed file
-     *
-     * @return void
-     */
-    public function run()
+    public function run(): void
     {
-        
+        DB::table('wilayas')->delete();
 
-        \DB::table('wilayas')->delete();
-        
-        \DB::table('wilayas')->insert(array (
-            0 => 
-            array (
+        $now = now();
+        $rows = [
+            [
                 'id' => 1,
-                'code' => 1,
-                'name_ar' => 'أدرار',
-                'name_ascii' => 'Adrar',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            1 => 
-            array (
+                'code' => '01',
+                'name' => '{"fr":"Adrar","ar":"أدرار","en":"Adrar"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 2,
-                'code' => 2,
-                'name_ar' => ' الشلف',
-                'name_ascii' => 'Chlef',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            2 => 
-            array (
+                'code' => '02',
+                'name' => '{"fr":"Chlef","ar":"الشلف","en":"Chlef"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 3,
-                'code' => 3,
-                'name_ar' => 'الأغواط',
-                'name_ascii' => 'Laghouat',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            3 => 
-            array (
+                'code' => '03',
+                'name' => '{"fr":"Laghouat","ar":"الأغواط","en":"Laghouat"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 4,
-                'code' => 4,
-                'name_ar' => 'أم البواقي',
-                'name_ascii' => 'Oum El Bouaghi',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            4 => 
-            array (
+                'code' => '04',
+                'name' => '{"fr":"Oum El Bouaghi","ar":"أم البواقي","en":"Oum El Bouaghi"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 5,
-                'code' => 5,
-                'name_ar' => 'باتنة',
-                'name_ascii' => 'Batna',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            5 => 
-            array (
+                'code' => '05',
+                'name' => '{"fr":"Batna","ar":"باتنة","en":"Batna"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 6,
-                'code' => 6,
-                'name_ar' => ' بجاية',
-                'name_ascii' => 'Béjaïa',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            6 => 
-            array (
+                'code' => '06',
+                'name' => '{"fr":"Béjaïa","ar":"بجاية","en":"Béjaïa"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 7,
-                'code' => 7,
-                'name_ar' => 'بسكرة',
-                'name_ascii' => 'Biskra',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            7 => 
-            array (
+                'code' => '07',
+                'name' => '{"fr":"Biskra","ar":"بسكرة","en":"Biskra"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 8,
-                'code' => 8,
-                'name_ar' => 'بشار',
-                'name_ascii' => 'Béchar',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            8 => 
-            array (
+                'code' => '08',
+                'name' => '{"fr":"Béchar","ar":"بشار","en":"Béchar"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 9,
-                'code' => 9,
-                'name_ar' => 'البليدة',
-                'name_ascii' => 'Blida',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            9 => 
-            array (
+                'code' => '09',
+                'name' => '{"fr":"Blida","ar":"البليدة","en":"Blida"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 10,
-                'code' => 10,
-                'name_ar' => 'البويرة',
-                'name_ascii' => 'Bouira',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            10 => 
-            array (
+                'code' => '10',
+                'name' => '{"fr":"Bouira","ar":"البويرة","en":"Bouira"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 11,
-                'code' => 11,
-                'name_ar' => 'تمنراست',
-                'name_ascii' => 'Tamanrasset',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            11 => 
-            array (
+                'code' => '11',
+                'name' => '{"fr":"Tamanrasset","ar":"تمنراست","en":"Tamanrasset"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 12,
-                'code' => 12,
-                'name_ar' => 'تبسة',
-                'name_ascii' => 'Tébessa',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            12 => 
-            array (
+                'code' => '12',
+                'name' => '{"fr":"Tébessa","ar":"تبسة","en":"Tébessa"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 13,
-                'code' => 13,
-                'name_ar' => 'تلمسان',
-                'name_ascii' => 'Tlemcen',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            13 => 
-            array (
+                'code' => '13',
+                'name' => '{"fr":"Tlemcen","ar":"تلمسان","en":"Tlemcen"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 14,
-                'code' => 14,
-                'name_ar' => 'تيارت',
-                'name_ascii' => 'Tiaret',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            14 => 
-            array (
+                'code' => '14',
+                'name' => '{"fr":"Tiaret","ar":"تيارت","en":"Tiaret"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 15,
-                'code' => 15,
-                'name_ar' => 'تيزي وزو',
-                'name_ascii' => 'Tizi Ouzou',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            15 => 
-            array (
+                'code' => '15',
+                'name' => '{"fr":"Tizi Ouzou","ar":"تيزي وزو","en":"Tizi Ouzou"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 16,
-                'code' => 16,
-                'name_ar' => 'الجزائر',
-                'name_ascii' => 'Alger',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            16 => 
-            array (
+                'code' => '16',
+                'name' => '{"fr":"Alger","ar":"الجزائر","en":"Alger"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 17,
-                'code' => 17,
-                'name_ar' => 'الجلفة',
-                'name_ascii' => 'Djelfa',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            17 => 
-            array (
+                'code' => '17',
+                'name' => '{"fr":"Djelfa","ar":"الجلفة","en":"Djelfa"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 18,
-                'code' => 18,
-                'name_ar' => 'جيجل',
-                'name_ascii' => 'Jijel',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            18 => 
-            array (
+                'code' => '18',
+                'name' => '{"fr":"Jijel","ar":"جيجل","en":"Jijel"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 19,
-                'code' => 19,
-                'name_ar' => 'سطيف',
-                'name_ascii' => 'Sétif',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            19 => 
-            array (
+                'code' => '19',
+                'name' => '{"fr":"Sétif","ar":"سطيف","en":"Sétif"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 20,
-                'code' => 20,
-                'name_ar' => 'سعيدة',
-                'name_ascii' => 'Saïda',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            20 => 
-            array (
+                'code' => '20',
+                'name' => '{"fr":"Saïda","ar":"سعيدة","en":"Saïda"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 21,
-                'code' => 21,
-                'name_ar' => 'سكيكدة',
-                'name_ascii' => 'Skikda',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            21 => 
-            array (
+                'code' => '21',
+                'name' => '{"fr":"Skikda","ar":"سكيكدة","en":"Skikda"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 22,
-                'code' => 22,
-                'name_ar' => 'سيدي بلعباس',
-                'name_ascii' => 'Sidi Bel Abbès',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            22 => 
-            array (
+                'code' => '22',
+                'name' => '{"fr":"Sidi Bel Abbès","ar":"سيدي بلعباس","en":"Sidi Bel Abbès"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 23,
-                'code' => 23,
-                'name_ar' => 'عنابة',
-                'name_ascii' => 'Annaba',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            23 => 
-            array (
+                'code' => '23',
+                'name' => '{"fr":"Annaba","ar":"عنابة","en":"Annaba"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 24,
-                'code' => 24,
-                'name_ar' => 'قالمة',
-                'name_ascii' => 'Guelma',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            24 => 
-            array (
+                'code' => '24',
+                'name' => '{"fr":"Guelma","ar":"قالمة","en":"Guelma"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 25,
-                'code' => 25,
-                'name_ar' => 'قسنطينة',
-                'name_ascii' => 'Constantine',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            25 => 
-            array (
+                'code' => '25',
+                'name' => '{"fr":"Constantine","ar":"قسنطينة","en":"Constantine"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 26,
-                'code' => 26,
-                'name_ar' => 'المدية',
-                'name_ascii' => 'Médéa',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            26 => 
-            array (
+                'code' => '26',
+                'name' => '{"fr":"Médéa","ar":"المدية","en":"Médéa"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 27,
-                'code' => 27,
-                'name_ar' => 'مستغانم',
-                'name_ascii' => 'Mostaganem',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            27 => 
-            array (
+                'code' => '27',
+                'name' => '{"fr":"Mostaganem","ar":"مستغانم","en":"Mostaganem"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 28,
-                'code' => 28,
-                'name_ar' => 'المسيلة',
-                'name_ascii' => 'M\'Sila',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            28 => 
-            array (
+                'code' => '28',
+                'name' => '{"fr":"M\'Sila","ar":"المسيلة","en":"M\'Sila"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 29,
-                'code' => 29,
-                'name_ar' => 'معسكر',
-                'name_ascii' => 'Mascara',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            29 => 
-            array (
+                'code' => '29',
+                'name' => '{"fr":"Mascara","ar":"معسكر","en":"Mascara"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 30,
-                'code' => 30,
-                'name_ar' => 'ورقلة',
-                'name_ascii' => 'Ouargla',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            30 => 
-            array (
+                'code' => '30',
+                'name' => '{"fr":"Ouargla","ar":"ورقلة","en":"Ouargla"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 31,
-                'code' => 31,
-                'name_ar' => 'وهران',
-                'name_ascii' => 'Oran',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            31 => 
-            array (
+                'code' => '31',
+                'name' => '{"fr":"Oran","ar":"وهران","en":"Oran"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 32,
-                'code' => 32,
-                'name_ar' => 'البيض',
-                'name_ascii' => 'El Bayadh',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            32 => 
-            array (
+                'code' => '32',
+                'name' => '{"fr":"El Bayadh","ar":"البيض","en":"El Bayadh"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 33,
-                'code' => 33,
-                'name_ar' => 'إليزي',
-                'name_ascii' => 'Illizi',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            33 => 
-            array (
+                'code' => '33',
+                'name' => '{"fr":"Illizi","ar":"إليزي","en":"Illizi"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 34,
-                'code' => 34,
-                'name_ar' => 'برج بوعريريج',
-                'name_ascii' => 'Bordj Bou Arreridj',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            34 => 
-            array (
+                'code' => '34',
+                'name' => '{"fr":"Bordj Bou Arreridj","ar":"برج بوعريريج","en":"Bordj Bou Arreridj"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 35,
-                'code' => 35,
-                'name_ar' => 'بومرداس',
-                'name_ascii' => 'Boumerdès',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            35 => 
-            array (
+                'code' => '35',
+                'name' => '{"fr":"Boumerdès","ar":"بومرداس","en":"Boumerdès"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 36,
-                'code' => 36,
-                'name_ar' => 'الطارف',
-                'name_ascii' => 'El Tarf',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            36 => 
-            array (
+                'code' => '36',
+                'name' => '{"fr":"El Tarf","ar":"الطارف","en":"El Tarf"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 37,
-                'code' => 37,
-                'name_ar' => 'تندوف',
-                'name_ascii' => 'Tindouf',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            37 => 
-            array (
+                'code' => '37',
+                'name' => '{"fr":"Tindouf","ar":"تندوف","en":"Tindouf"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 38,
-                'code' => 38,
-                'name_ar' => 'تيسمسيلت',
-                'name_ascii' => 'Tissemsilt',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            38 => 
-            array (
+                'code' => '38',
+                'name' => '{"fr":"Tissemsilt","ar":"تيسمسيلت","en":"Tissemsilt"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 39,
-                'code' => 39,
-                'name_ar' => 'الوادي',
-                'name_ascii' => 'El Oued',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            39 => 
-            array (
+                'code' => '39',
+                'name' => '{"fr":"El Oued","ar":"الوادي","en":"El Oued"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 40,
-                'code' => 40,
-                'name_ar' => 'خنشلة',
-                'name_ascii' => 'Khenchela',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            40 => 
-            array (
+                'code' => '40',
+                'name' => '{"fr":"Khenchela","ar":"خنشلة","en":"Khenchela"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 41,
-                'code' => 41,
-                'name_ar' => 'سوق أهراس',
-                'name_ascii' => 'Souk Ahras',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            41 => 
-            array (
+                'code' => '41',
+                'name' => '{"fr":"Souk Ahras","ar":"سوق أهراس","en":"Souk Ahras"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 42,
-                'code' => 42,
-                'name_ar' => 'تيبازة',
-                'name_ascii' => 'Tipaza',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            42 => 
-            array (
+                'code' => '42',
+                'name' => '{"fr":"Tipaza","ar":"تيبازة","en":"Tipaza"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 43,
-                'code' => 43,
-                'name_ar' => 'ميلة',
-                'name_ascii' => 'Mila',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            43 => 
-            array (
+                'code' => '43',
+                'name' => '{"fr":"Mila","ar":"ميلة","en":"Mila"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 44,
-                'code' => 44,
-                'name_ar' => 'عين الدفلة',
-                'name_ascii' => 'Aïn Defla',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            44 => 
-            array (
+                'code' => '44',
+                'name' => '{"fr":"Aïn Defla","ar":"عين الدفلة","en":"Aïn Defla"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 45,
-                'code' => 45,
-                'name_ar' => 'النعامة',
-                'name_ascii' => 'Naâma',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            45 => 
-            array (
+                'code' => '45',
+                'name' => '{"fr":"Naâma","ar":"النعامة","en":"Naâma"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 46,
-                'code' => 46,
-                'name_ar' => 'عين تيموشنت',
-                'name_ascii' => 'Aïn Témouchent',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            46 => 
-            array (
+                'code' => '46',
+                'name' => '{"fr":"Aïn Témouchent","ar":"عين تيموشنت","en":"Aïn Témouchent"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 47,
-                'code' => 47,
-                'name_ar' => 'غرداية',
-                'name_ascii' => 'Ghardaïa',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            47 => 
-            array (
+                'code' => '47',
+                'name' => '{"fr":"Ghardaïa","ar":"غرداية","en":"Ghardaïa"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 48,
-                'code' => 48,
-                'name_ar' => 'غليزان',
-                'name_ascii' => 'Relizane',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            48 => 
-            array (
+                'code' => '48',
+                'name' => '{"fr":"Relizane","ar":"غليزان","en":"Relizane"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 49,
-                'code' => 49,
-                'name_ar' => 'تيميمون',
-                'name_ascii' => 'Timimoun',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            49 => 
-            array (
+                'code' => '49',
+                'name' => '{"fr":"Timimoun","ar":"تيميمون","en":"Timimoun"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 50,
-                'code' => 50,
-                'name_ar' => 'برج باجي مختار',
-                'name_ascii' => 'Bordj Badji Mokhtar',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            50 => 
-            array (
+                'code' => '50',
+                'name' => '{"fr":"Bordj Badji Mokhtar","ar":"برج باجي مختار","en":"Bordj Badji Mokhtar"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 51,
-                'code' => 51,
-                'name_ar' => 'أولاد جلال',
-                'name_ascii' => 'Ouled Djellal',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            51 => 
-            array (
+                'code' => '51',
+                'name' => '{"fr":"Ouled Djellal","ar":"أولاد جلال","en":"Ouled Djellal"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 52,
-                'code' => 52,
-                'name_ar' => 'بني عباس',
-                'name_ascii' => 'Béni Abbès',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            52 => 
-            array (
+                'code' => '52',
+                'name' => '{"fr":"Béni Abbès","ar":"بني عباس","en":"Béni Abbès"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 53,
-                'code' => 53,
-                'name_ar' => 'عين صالح',
-                'name_ascii' => 'In Salah',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            53 => 
-            array (
+                'code' => '53',
+                'name' => '{"fr":"Ain Salah","ar":"عين صالح","en":"Ain Salah"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 54,
-                'code' => 54,
-                'name_ar' => 'عين قزام',
-                'name_ascii' => 'In Guezzam',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            54 => 
-            array (
+                'code' => '54',
+                'name' => '{"fr":"Ain Guezzam","ar":"عين قزام","en":"Ain Guezzam"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 55,
-                'code' => 55,
-                'name_ar' => 'تقرت',
-                'name_ascii' => 'Touggourt',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            55 => 
-            array (
+                'code' => '55',
+                'name' => '{"fr":"Touggourt","ar":"تقرت","en":"Touggourt"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 56,
-                'code' => 56,
-                'name_ar' => 'جانت',
-                'name_ascii' => 'Djanet',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            56 => 
-            array (
+                'code' => '56',
+                'name' => '{"fr":"Djanet","ar":"جانت","en":"Djanet"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 57,
-                'code' => 57,
-                'name_ar' => 'المغير',
-                'name_ascii' => 'El Meghaier',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            57 => 
-            array (
+                'code' => '57',
+                'name' => '{"fr":"El Meghaier","ar":"المغير","en":"El Meghaier"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 58,
-                'code' => 58,
-                'name_ar' => 'المنيعة',
-                'name_ascii' => 'El Menia',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            58 => 
-            array (
+                'code' => '58',
+                'name' => '{"fr":"El Menia","ar":"المنيعة","en":"El Menia"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 59,
-                'code' => 59,
-                'name_ar' => 'بوسعادة',
-                'name_ascii' => 'Bou Saâda',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            59 => 
-            array (
+                'code' => '59',
+                'name' => '{"fr":"Aflou","ar":"أفلو","en":"Aflou"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 60,
-                'code' => 60,
-                'name_ar' => 'بريكة',
-                'name_ascii' => 'Barika',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            60 => 
-            array (
+                'code' => '60',
+                'name' => '{"fr":"Barika","ar":"بريكة","en":"Barika"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 61,
-                'code' => 61,
-                'name_ar' => 'عين وسارة',
-                'name_ascii' => 'Aïn Oussera',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            61 => 
-            array (
+                'code' => '61',
+                'name' => '{"fr":"El Kantara","ar":"القنطرة","en":"El Kantara"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 62,
-                'code' => 62,
-                'name_ar' => 'مسعد',
-                'name_ascii' => 'Messaad',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            62 => 
-            array (
+                'code' => '62',
+                'name' => '{"fr":"Bir El Ater","ar":"بئر العاتر","en":"Bir El Ater"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 63,
-                'code' => 63,
-                'name_ar' => 'قصر الشلالة',
-                'name_ascii' => 'Ksar Chellala',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            63 => 
-            array (
+                'code' => '63',
+                'name' => '{"fr":"El Aricha","ar":"العريشة","en":"El Aricha"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 64,
-                'code' => 64,
-                'name_ar' => 'أفلو',
-                'name_ascii' => 'Aflou',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            64 => 
-            array (
+                'code' => '64',
+                'name' => '{"fr":"Ksar Chellala","ar":"قصر الشلالة","en":"Ksar Chellala"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 65,
-                'code' => 65,
-                'name_ar' => 'بئر العاتر',
-                'name_ascii' => 'Bir El Ater',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            65 => 
-            array (
+                'code' => '65',
+                'name' => '{"fr":"Ain Oussera","ar":"عين وسارة","en":"Ain Oussera"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 66,
-                'code' => 66,
-                'name_ar' => 'العلمة',
-                'name_ascii' => 'El Eulma',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            66 => 
-            array (
+                'code' => '66',
+                'name' => '{"fr":"Messaad","ar":"مسعد","en":"Messaad"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 67,
-                'code' => 67,
-                'name_ar' => 'فرجيوة',
-                'name_ascii' => 'Ferdjioua',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            67 => 
-            array (
+                'code' => '67',
+                'name' => '{"fr":"Ksar El Boukhari","ar":"قصر البخاري","en":"Ksar El Boukhari"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 68,
-                'code' => 68,
-                'name_ar' => 'مغنية',
-                'name_ascii' => 'Maghnia',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-            68 => 
-            array (
+                'code' => '68',
+                'name' => '{"fr":"Boussaâda","ar":"بوسعادة","en":"Boussaâda"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
                 'id' => 69,
-                'code' => 69,
-                'name_ar' => 'عين صالح',
-                'name_ascii' => 'In Salah',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ),
-        ));
-        
-        
+                'code' => '69',
+                'name' => '{"fr":"El Abiodh Sidi Cheikh","ar":"الأبيض سيدي الشيخ","en":"El Abiodh Sidi Cheikh"}',
+                'is_active' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+        ];
+
+        foreach (array_chunk($rows, 500) as $chunk) {
+            DB::table('wilayas')->insert($chunk);
+        }
     }
 }

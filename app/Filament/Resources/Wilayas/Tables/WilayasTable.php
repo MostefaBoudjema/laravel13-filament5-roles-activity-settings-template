@@ -17,7 +17,16 @@ class WilayasTable
     {
         return $table
             ->columns([
-                TextColumn::make('code')->label(__('Code'))->sortable()->searchable()->toggleable(isToggledHiddenByDefault: false),
+                TextColumn::make('code')
+                    ->label(__('Code'))
+                    ->sortable()
+                    ->searchable(query: function (Builder $query, string $search): Builder {
+                        $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_strtolower(trim($search), 'UTF-8'));
+                        $qualifiedColumn = $query->qualifyColumn('code');
+
+                        return $query->whereRaw("LOWER({$qualifiedColumn}) LIKE ?", ["%{$escaped}%"]);
+                    })
+                    ->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('name')
                     ->label(__('Name'))
                     ->getStateUsing(fn (Wilaya $record): string => $record->getLocalizedName())

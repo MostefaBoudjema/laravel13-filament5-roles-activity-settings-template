@@ -31,8 +31,10 @@ return new class extends Migration
             $table->foreignId('daira_id')->constrained()->cascadeOnDelete();
             $table->string('code', 10)->nullable()->index();
             $table->json('name');
-            $table->decimal('price', 10, 2); // delivery price in DZD
-            $table->unsignedSmallInteger('duration'); // delivery time in days
+            $table->decimal('latitude', 11, 8)->nullable();
+            $table->decimal('longitude', 12, 9)->nullable();
+            $table->decimal('price', 10, 2)->default(0); // delivery price in DZD
+            $table->unsignedSmallInteger('duration')->default(1); // delivery time in days
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
