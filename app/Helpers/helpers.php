@@ -92,7 +92,13 @@ if (!function_exists('formatPriceMda')) {
         return ($formatted === '-0' ? '0' : $formatted) . ' M DA';
     }
 }
+if (!function_exists('millions')) {
 
+    function millions(int|float|string $amount): string
+    {
+        return number_format($amount / 10000, 4) . ' ' . __('Millions');
+    }
+}
 if (!function_exists('timeAgo')) {
     function timeAgo(mixed $date): ?string
     {
